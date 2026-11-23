@@ -2,6 +2,7 @@
 title: "Predictive Sensitivity Across Contact Transitions in a Video World Model"
 period: "May 2026 – Present"
 status: "Accepted at NeurIPS PhysUnderstand Workshop 2026"
+projectUrl: "https://mommeabbas.github.io/video-world-model-contact-sensitivity/"
 paperUrl: "https://openreview.net/forum?id=gVEyYKFVac"
 codeUrl: "https://github.com/MommeAbbas/video-world-model-contact-sensitivity"
 description: >

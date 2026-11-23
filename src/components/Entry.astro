@@ -8,6 +8,7 @@ interface Props {
   image?: string;
   video?: string;
   codeUrl?: string;
+  projectUrl?: string;
   paperUrl?: string;
   url?: string;
   // When true, Code and Paper always render, greyed out if missing.
@@ -23,12 +24,14 @@ const {
   image,
   video,
   codeUrl,
+  projectUrl,
   paperUrl,
   url,
   alwaysShowLinks = true,
 } = Astro.props;
 
 const links = [
+  { label: 'Page', href: projectUrl },
   { label: 'Code', href: codeUrl },
   { label: 'Paper', href: paperUrl },
 ].filter((link) => alwaysShowLinks || link.href);
