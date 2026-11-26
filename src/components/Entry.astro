@@ -11,8 +11,6 @@ interface Props {
   projectUrl?: string;
   paperUrl?: string;
   url?: string;
-  // When true, Code and Paper always render, greyed out if missing.
-  alwaysShowLinks?: boolean;
 }
 
 const {
@@ -27,14 +25,13 @@ const {
   projectUrl,
   paperUrl,
   url,
-  alwaysShowLinks = true,
 } = Astro.props;
 
 const links = [
   { label: 'Project Page', href: projectUrl },
   { label: 'Code', href: codeUrl },
   { label: 'Paper', href: paperUrl },
-].filter((link) => alwaysShowLinks || link.href);
+].filter((link): link is { label: string; href: string } => Boolean(link.href));
 ---
 
 <li class="entry">
@@ -59,13 +56,7 @@ const links = [
   {
     links.length > 0 && (
       <p class="links">
-        {links.map(({ label, href }) =>
-          href ? (
-            <a href={href} class="link-button">{label}</a>
-          ) : (
-            <span class="link-button" aria-disabled="true">{label}</span>
-          )
-        )}
+        {links.map(({ label, href }) => <a href={href} class="link-button">{label}</a>)}
       </p>
     )
   }
@@ -127,8 +118,4 @@ const links = [
     color: var(--color-link-hover);
   }
 
-  span.link-button {
-    color: var(--color-border);
-    cursor: default;
-  }
 </style>
