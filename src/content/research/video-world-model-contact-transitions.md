@@ -5,6 +5,7 @@ status: "Accepted at NeurIPS PhysUnderstand Workshop 2026"
 projectUrl: "https://mommeabbas.github.io/video-world-model-contact-sensitivity/"
 paperUrl: "https://openreview.net/forum?id=gVEyYKFVac"
 codeUrl: "https://github.com/MommeAbbas/video-world-model-contact-sensitivity"
+image: "/neurips.jpg"
 description: >
   Developed a simulator-grounded evaluation framework for iVideoGPT to study
   how small physical state perturbations affect video world model predictions
